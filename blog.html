@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeatFix Blog | Home Appliance Tips, Guides & News</title>
+    <meta name="description"
+        content="Read expert tips on AC maintenance, refrigerator care, washing machine troubleshooting and more from NeatFix Bengaluru.">
+
+    <!-- Google Fonts: Poppins (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for simple icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="Logo.jpg">
+    <!-- Flatpickr (Premium Date Selection UI) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div id="loader" class="preloader-wrapper">
+        <svg class="house-preloader" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Roof drops from top (0.0s - 0.5s) -->
+            <path class="hp-roof" d="M 12 45 L 47 17 Q 50 15 53 17 L 88 45" stroke="#2F6FED" stroke-width="6"
+                fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Walls draw left to right (0.5s - 1.0s) -->
+            <path class="hp-walls" d="M 22 40 L 22 83 Q 22 86 25 86 L 75 86 Q 78 86 78 83 L 78 40" stroke="#2F6FED"
+                stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Inner Circle draws CCW (1.0s - 1.5s) -->
+            <path class="hp-circle" d="M 50 38 A 18 18 0 1 0 50 74 A 18 18 0 1 0 50 38" stroke="#2F6FED"
+                stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Checkmark draws in (1.5s - 1.9s) -->
+            <path class="hp-check" d="M 39 56 L 47 64 L 60 48" stroke="#2F6FED" stroke-width="6" fill="none"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </div>
+
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+        <defs>
+            <filter id="container-glass" x="-20%" y="-20%" width="140%" height="140%"
+                color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1"
+                    result="turbulence" />
+                <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+                <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="15" xChannelSelector="R"
+                    yChannelSelector="B" result="displaced" />
+                <feGaussianBlur in="displaced" stdDeviation="2" result="finalBlur" />
+                <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- STICKY HEADER (outside main-content-wrapper to avoid preloader scale glitch) -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="Logo.jpg" alt="NeatFix Logo" class="nav-logo">
+                <span class="logo-text">NeatFix</span>
+            </a>
+            <nav class="desktop-nav">
+                <div class="nav-active-indicator"></div>
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="index.html#services" class="nav-item">Services</a>
+                <a href="blog.html" class="nav-item active">Blog</a>
+            </nav>
+            <a href="index.html#booking" class="btn btn-primary nav-book-btn">Book Now</a>
+        </div>
+    </header>
+
+    <div class="main-content-wrapper">
+
+        <!-- BLOG HERO BANNER -->
+        <section class="bg-soft" style="padding: 6rem 1.5rem 3rem; text-align: center;">
+            <div class="container" style="max-width: 720px; margin: 0 auto;">
+                <h1
+                    style="font-weight: 800; color: #000; letter-spacing: -0.5px; font-size: 2.2rem; margin-bottom: 0.75rem;">
+                    <span
+                        style="font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--brand-blue); letter-spacing: -0.5px;">NeatFix</span>
+                    Blog
+                </h1>
+                <p style="color: #6b7280; font-size: 1.05rem; line-height: 1.6; max-width: 540px; margin: 0 auto;">
+                    Expert tips, maintenance guides, and the latest news on home appliance care from NeatFix Bengaluru.
+                </p>
+            </div>
+        </section>
+
+        <!-- BLOG POSTS GRID -->
+        <section class="bg-white" style="padding: 3rem 1.5rem 5rem;">
+            <div class="container" style="max-width: 1100px; margin: 0 auto;">
+
+                <div id="blog-posts-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+
+                    <!-- BLOG CARD: AC Summer Tips -->
+                    <a href="blog-ac-summer-tips.html" style="text-decoration: none; color: inherit;">
+                        <article class="box-shadow-soft"
+                            style="background: #fff; border-radius: 16px; overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; cursor: pointer;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(47,111,237,0.12)'"
+                            onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                            <div style="height: 180px; overflow: hidden;">
+                                <img src="blog_ac_hero.png" alt="AC Servicing"
+                                    style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="padding: 1.5rem;">
+                                <span
+                                    style="font-size: 0.75rem; font-weight: 600; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.5px;">AC
+                                    Maintenance</span>
+                                <h3
+                                    style="font-weight: 700; color: #111; margin: 0.5rem 0 0.75rem; font-size: 1.15rem; line-height: 1.4;">
+                                    5 Signs Your AC Needs Servicing Before Summer Hits Bengaluru</h3>
+                                <p style="color: #6b7280; font-size: 0.9rem; line-height: 1.55; margin: 0;">
+                                    Don't wait for the heat wave. Learn the 5 critical warning signs from our
+                                    technicians who have serviced 4,700+ ACs across the city...</p>
+                                <div
+                                    style="margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+                                    <span style="font-size: 0.78rem; color: #9ca3af;">March 5, 2026</span>
+                                    <span style="font-size: 0.78rem; font-weight: 600; color: #3b82f6;">Read More
+                                        →</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+
+                    <!-- ADD YOUR BLOG CARDS HERE -->
+
+                </div>
+
+                <!-- Empty State (hidden when posts exist) -->
+                <div id="blog-empty-state" style="display: none; text-align: center; padding: 4rem 1rem;">
+                    <i class="fa-solid fa-feather-pointed"
+                        style="font-size: 3rem; color: #d1d5db; margin-bottom: 1rem;"></i>
+                    <h3 style="font-weight: 700; color: #374151; margin-bottom: 0.5rem;">Coming Soon</h3>
+                    <p style="color: #9ca3af; max-width: 400px; margin: 0 auto;">We're crafting expert guides and tips
+                        for your home appliances. Check back soon!</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer bg-footer">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-link">
+                        <img src="Logo.jpg" alt="NeatFix Logo" class="footer-logo">
+                        <span class="logo-text">NeatFix</span>
+                    </a>
+                    <hr
+                        style="border: none; border-top: 2.5px solid var(--brand-blue); margin-top: 1rem; margin-bottom: 1rem; width: 90%; opacity: 0.7;">
+                    <p>Reliable and professional home appliance repair services across Bengaluru.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/919876543210"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4
+                        style="text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 2px;">
+                        Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#booking">Book Service</a></li>
+                        <li><a href="index.html#booking">Contact</a></li>
+                        <li><a href="blog.html">NeatFix Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4
+                        style="text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 2px;">
+                        Contact Details</h4>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:+919876543210" class="footer-link-item">+91 98765
+                            43210</a></p>
+                    <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919876543210" target="_blank"
+                            class="footer-link-item">+91 98765 43210</a></p>
+                    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:support@neatfix.in"
+                            class="footer-link-item">support@neatfix.in</a></p>
+                    <p><i class="fa-solid fa-location-dot"></i> <a href="https://maps.google.com/?q=Bengaluru,Karnataka"
+                            target="_blank" class="footer-link-item">Demo Location, Bengaluru, Karnataka</a></p>
+                </div>
+
+                <div class="footer-legal">
+                    <h4
+                        style="text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 2px;">
+                        Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Warranty Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NeatFix. All rights reserved.</p>
+            </div>
+        </footer>
+        <!-- GSAP for Anti-Gravity Slider Physics -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+        <script src="script.js"></script>
+    </div> <!-- END main-content-wrapper -->
+</body>
+
+</html>

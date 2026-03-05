@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeatFix | Home Appliance Repair Service in Bengaluru</title>
+    <meta name="description"
+        content="Reliable AC, Refrigerator, Washing Machine, Microwave & Water Purifier Repair in Bengaluru. Same Day Service & Verified Technicians.">
+
+    <!-- Google Fonts: Poppins (Headings) and Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for simple icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="Logo.jpg">
+    <!-- Flatpickr (Premium Date Selection UI) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div id="loader" class="preloader-wrapper">
+        <svg class="house-preloader" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Roof drops from top (0.0s - 0.5s) -->
+            <path class="hp-roof" d="M 12 45 L 47 17 Q 50 15 53 17 L 88 45" stroke="#2F6FED" stroke-width="6"
+                fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Walls draw left to right (0.5s - 1.0s) -->
+            <path class="hp-walls" d="M 22 40 L 22 83 Q 22 86 25 86 L 75 86 Q 78 86 78 83 L 78 40" stroke="#2F6FED"
+                stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Inner Circle draws CCW (1.0s - 1.5s) -->
+            <path class="hp-circle" d="M 50 38 A 18 18 0 1 0 50 74 A 18 18 0 1 0 50 38" stroke="#2F6FED"
+                stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Checkmark draws in (1.5s - 1.9s) -->
+            <path class="hp-check" d="M 39 56 L 47 64 L 60 48" stroke="#2F6FED" stroke-width="6" fill="none"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </div>
+
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+        <defs>
+            <filter id="container-glass" x="-20%" y="-20%" width="140%" height="140%"
+                color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1"
+                    result="turbulence" />
+                <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+                <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="15" xChannelSelector="R"
+                    yChannelSelector="B" result="displaced" />
+                <feGaussianBlur in="displaced" stdDeviation="2" result="finalBlur" />
+                <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- STICKY HEADER (outside main-content-wrapper to avoid preloader scale glitch) -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="Logo.jpg" alt="NeatFix Logo" class="nav-logo">
+                <span class="logo-text">NeatFix</span>
+            </a>
+            <nav class="desktop-nav">
+                <div class="nav-active-indicator"></div>
+                <a href="#hero" class="nav-item active">Home</a>
+                <a href="#services" class="nav-item">Services</a>
+                <a href="#reviews" class="nav-item">Reviews</a>
+            </nav>
+            <!-- Visible on both Desktop and Mobile (via sticky bottom bar on mobile) -->
+            <a href="#booking" class="btn btn-primary nav-book-btn">Book Now</a>
+        </div>
+    </header>
+
+    <div class="main-content-wrapper">
+
+        <!-- SECTION 1: HERO (Centered Redesign) -->
+        <section id="hero" class="hero bg-soft">
+            <div class="container hero-container-centered">
+
+                <div class="hero-image-glow">
+                    <div class="hero-radial-slider">
+                        <!-- The 5 Bangalore regional images -->
+                        <div class="slider-item slider-pos-left2">
+                            <img src="blr_diagnostic_tech.png" alt="Diagnostic Technician">
+                        </div>
+                        <div class="slider-item slider-pos-left1">
+                            <img src="blr_customer_happy.png" alt="Happy Customer">
+                        </div>
+                        <div class="slider-item slider-pos-center">
+                            <img src="blr_technician_washer.png" alt="Washing Machine Repair">
+                        </div>
+                        <div class="slider-item slider-pos-right1">
+                            <img src="blr_technician_ac.png" alt="AC Repair">
+                        </div>
+                        <div class="slider-item slider-pos-right2">
+                            <img src="blr_team_professional.png" alt="Professional Team">
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="hero-content-centered">
+                    <h1 class="hero-title-creative"><span
+                            style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; background: linear-gradient(to bottom, #3b82f6, rgba(47, 111, 237, 0.7)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline;">"Your
+                            Problems"</span><span style="font-weight: 800; color: #000000; letter-spacing: -0.5px;">is
+                            <u style="text-underline-offset: 4px; text-decoration-thickness: 2px;">Ours</u></span><br>
+                        <span style="font-size: 0.81em;">We <span
+                                style="font-weight: 800; color: #000000; letter-spacing: -0.5px;">deliver</span> <span
+                                style="letter-spacing: -1.5px;">you</span></span>
+                        <span
+                            style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; background: linear-gradient(to bottom, #3b82f6, rgba(47, 111, 237, 0.7)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline;"><u
+                                style="text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: black;">"Peace."</u></span>
+                    </h1>
+                    <p class="subheading text-center">Your most trusted repair partner in Bangalore.</p>
+
+                    <div class="hero-split-actions">
+                        <div class="consultation-fee-badge">
+                            <span class="fee-amount">₹350</span>
+                            <span class="fee-text">Consultation Fee*</span>
+                        </div>
+
+                        <div class="hero-actions-centered">
+                            <a href="#booking" class="btn btn-primary btn-large cta-book">Book Service Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Trust Stats Row -->
+                    <div class="trust-stats-row mt-4">
+                        <div class="stat-item highlight-exp">
+                            <span class="animated-crown">👑</span>
+                            <span class="stat-number"><span class="counter" data-target="10">0</span>+</span>
+                            <span class="stat-label">Years of Experience</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number"><span class="counter" data-target="4700"
+                                    data-format="true">0</span>+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item highlight-exp">
+                            <span class="stat-number"><span class="counter" data-target="100">0</span>%</span>
+                            <span class="stat-label" style="transform: translateX(-0.35em);">Care</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSITION ORBS T1: hero→services (RIGHT, blue glow upper-left) -->
+        <div class="section-orbs orbs-right" aria-hidden="true">
+            <div class="orb-disc"></div>
+        </div>
+
+        <!-- SECTION 2: SERVICES -->
+        <section id="services" class="services bg-white">
+            <div class="container">
+                <h2 class="section-title marquee-title"
+                    style="letter-spacing: -0.5px; text-align: center; width: 100%; margin-left: auto; margin-right: auto;">
+                    <span style="font-weight: 800; color: #000000; font-family: inherit; font-size: 1.14em;">Our
+                        Services</span>
+                </h2>
+
+                <div class="services-grid services-grid-custom-align">
+                    <!-- Card 1 -->
+                    <div class="service-card box-shadow-soft center-card-content glowing-wrapper">
+                        <div class="glowing-effect"></div>
+                        <img src="ac_art.svg" alt="AC Illustration" class="service-icon" width="80" height="80"
+                            style="margin-bottom: 30px; opacity: 0.85;">
+                        <button class="btn btn-outline btn-full select-service-btn" data-service="AC Repair">AC
+                            Repair</button>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="service-card box-shadow-soft center-card-content glowing-wrapper">
+                        <div class="glowing-effect"></div>
+                        <img src="fridge_art.svg" alt="Fridge Illustration" class="service-icon" width="80" height="80"
+                            style="margin-bottom: 30px; opacity: 0.85;">
+                        <button class="btn btn-outline btn-full select-service-btn"
+                            data-service="Refrigerator Repair">Refrigerator Repair</button>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="service-card box-shadow-soft center-card-content glowing-wrapper">
+                        <div class="glowing-effect"></div>
+                        <img src="washer_art.svg" alt="Washer Illustration" class="service-icon" width="80" height="80"
+                            style="margin-bottom: 30px; opacity: 0.85;">
+                        <button class="btn btn-outline btn-full select-service-btn"
+                            data-service="Washing Machine Repair">Washing Machine Repair</button>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="service-card box-shadow-soft center-card-content glowing-wrapper">
+                        <div class="glowing-effect"></div>
+                        <img src="micro_art.svg" alt="Microwave Illustration" class="service-icon" width="80"
+                            height="80" style="margin-bottom: 30px; opacity: 0.85;">
+                        <button class="btn btn-outline btn-full select-service-btn"
+                            data-service="Microwave Repair">Microwave Repair</button>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="service-card box-shadow-soft center-card-content glowing-wrapper">
+                        <div class="glowing-effect"></div>
+                        <img src="water_art.svg" alt="Water Purifier Illustration" class="service-icon" width="80"
+                            height="80" style="margin-bottom: 30px; opacity: 0.85;">
+                        <button class="btn btn-outline btn-full select-service-btn"
+                            data-service="Water Purifier Service">Water Purifier Service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: BOOKING SECTION -->
+        <section id="booking" class="booking bg-soft" style="position: relative; z-index: 0;">
+
+            <!-- TRANSITION ORBS T2: services→booking (LEFT, blue glow lower-right) -->
+            <div class="section-orbs orbs-left" aria-hidden="true">
+                <div class="orb-disc"></div>
+            </div>
+
+            <div class="container booking-container">
+                <div class="booking-form-wrapper box-shadow-soft bg-white">
+                    <h2 class="section-title booking-title-creative marquee-title"><span
+                            style="font-weight: 800; color: #000000; letter-spacing: -0.5px; font-family: inherit; font-size: 0.95em;">Schedule
+                            "</span><span class="accent"
+                            style="font-size: 1.32em; font-family: 'Playfair Display', Georgia, serif; font-style: italic; background: linear-gradient(to bottom, #3b82f6, rgba(47, 111, 237, 0.7)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;">Your</span><span
+                            style="font-weight: 800; color: #000000; letter-spacing: -0.5px; font-family: inherit; font-size: 0.95em;">
+                            Service"</span></h2>
+
+                    <form id="service-booking-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="Rahul Sharma" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="rahul@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <div class="phone-input-group">
+                                    <span class="phone-prefix">+91</span>
+                                    <input type="tel" id="phone" placeholder="xxxxx xxxxx" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address (Bengaluru only)</label>
+                                <input type="text" id="address" placeholder="House/Flat No, Area, Landmark" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid service-coupon-grid">
+                            <div class="form-group">
+                                <label for="serviceType">Service Type</label>
+                                <select id="serviceType" required>
+                                    <option value="" disabled selected>Select an appliance...</option>
+                                    <option value="AC Repair">AC Repair</option>
+                                    <option value="Refrigerator Repair">Refrigerator Repair</option>
+                                    <option value="Washing Machine Repair">Washing Machine Repair</option>
+                                    <option value="Microwave Repair">Microwave Repair</option>
+                                    <option value="Water Purifier Service">Water Purifier Service</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="couponCode">Coupon Code <span id="coupon-badge"
+                                        style="display:none; font-size:0.72em; font-weight:600; color:#059669; background:rgba(5,150,105,0.09); padding:2px 8px; border-radius:99px; margin-left:4px;">✓
+                                        10% off!</span></label>
+                                <input type="text" id="couponCode" placeholder="Enter code (optional)" maxlength="20"
+                                    autocomplete="off" style="letter-spacing: 0.05em;">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="prefDate">Preferred Date</label>
+                                <input type="date" id="prefDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prefTime">Preferred Time Slot</label>
+                                <select id="prefTime" required>
+                                    <option value="" disabled selected>Select date first...</option>
+                                    <!-- Populated dynamically by JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large btn-full">Confirm Booking</button>
+                        </div>
+
+                        <div id="form-success-msg" class="success-msg hidden">
+                            <i class="fa-solid fa-check-circle"></i> Booking Confirmed! We will contact you shortly.
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- SECTION 4: CUSTOMER REVIEWS (Marquee Component) -->
+        <section id="reviews" class="reviews-marquee bg-white">
+
+            <!-- TRANSITION ORBS T3: booking→reviews (RIGHT, blue glow upper-left) -->
+            <div class="section-orbs orbs-right" aria-hidden="true">
+                <div class="orb-disc"></div>
+            </div>
+
+            <div class="marquee-container">
+                <div class="marquee-header">
+                    <h2 class="marquee-title">
+                        <span style="font-weight: 800; color: #000000; letter-spacing: -0.5px; font-size: 0.95em;">Our
+                            "</span><span class="accent"
+                            style="font-size: 1.05em; font-family: 'Playfair Display', Georgia, serif; font-style: italic; background: linear-gradient(to bottom, #3b82f6, rgba(47, 111, 237, 0.7)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;">Lovely</span><span
+                            style="font-weight: 800; color: #000000; letter-spacing: -0.5px; font-size: 0.95em;">"
+                            Customers</span>
+                    </h2>
+                    <p class="marquee-desc" style="font-size: 0.95em;">Join our happy customers list.</p>
+                </div>
+
+                <div class="marquee-overflow-wrapper">
+                    <div class="marquee-group">
+                        <div class="marquee-track" id="review-track-1">
+                            <!-- Review cards injected via JS -->
+                        </div>
+                        <div class="marquee-track" id="review-track-2" aria-hidden="true">
+                            <!-- Cloned cards injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="marquee-fade marquee-fade-left"></div>
+                    <div class="marquee-fade marquee-fade-right"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 5: BRANDS WE SERVICE -->
+        <section id="brands" class="brands-section bg-soft fade-in-section">
+            <div class="marquee-header" style="margin-bottom: 3rem;">
+                <h2 class="marquee-title">
+                    <span style="font-weight: 800; color: #000000; letter-spacing: -0.5px; font-size: 0.95em;">Partner
+                        Brands</span>
+                </h2>
+            </div>
+
+            <div class="brands-marquee-wrapper">
+                <!-- Track 1: Left to Right -->
+                <div class="brands-track-container track-left">
+                    <div class="brands-track" id="brands-track-1">
+                        <!-- Logos injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Track 2: Right to Left -->
+                <div class="brands-track-container track-right" style="margin-top: 1.5rem;">
+                    <div class="brands-track" id="brands-track-2">
+                        <!-- Logos injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Fade Edges -->
+                <div class="marquee-fade marquee-fade-left"></div>
+                <div class="marquee-fade marquee-fade-right"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: MAP -->
+        <section id="map-section" class="map-section bg-white fade-in-section">
+            <div class="container">
+                <div class="map-layout-grid">
+                    <div class="map-wrapper box-shadow-soft">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d497698.6600868779!2d77.35073801267597!3d12.954517004452125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1709498234891!5m2!1sen!2sin"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <a href="https://maps.google.com/?q=Bengaluru,Karnataka" target="_blank"
+                        class="directions-card box-shadow-soft">
+                        <div class="directions-icon-wrapper">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <span class="directions-text">Get Directions</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer bg-footer">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo-link">
+                        <img src="Logo.jpg" alt="NeatFix Logo" class="footer-logo">
+                        <span class="logo-text">NeatFix</span>
+                    </a>
+                    <hr
+                        style="border: none; border-top: 2.5px solid var(--brand-blue); margin-top: 1rem; margin-bottom: 1rem; width: 90%; opacity: 0.7;">
+                    <p>Reliable and professional home appliance repair services across Bengaluru.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/919876543210"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4
+                        style="text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 2px;">
+                        Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#booking">Book Service</a></li>
+                        <li><a href="#booking">Contact</a></li>
+                        <li><a href="blog.html">NeatFix Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4
+                        style="text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 2px;">
+                        Contact Details</h4>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:+919876543210" class="footer-link-item">+91 98765
+                            43210</a></p>
+                    <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/919876543210" target="_blank"
+                            class="footer-link-item">+91 98765 43210</a></p>
+                    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:support@neatfix.in"
+                            class="footer-link-item">support@neatfix.in</a></p>
+                    <p><i class="fa-solid fa-location-dot"></i> <a href="https://maps.google.com/?q=Bengaluru,Karnataka"
+                            target="_blank" class="footer-link-item">Demo Location, Bengaluru, Karnataka</a></p>
+                </div>
+
+                <div class="footer-legal">
+                    <h4
+                        style="text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 6px; text-decoration-thickness: 2px;">
+                        Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Warranty Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NeatFix. All rights reserved.</p>
+            </div>
+        </footer>
+        <!-- GSAP for Anti-Gravity Slider Physics -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+        <script src="script.js"></script>
+    </div> <!-- END main-content-wrapper -->
+</body>
+
+</html>
